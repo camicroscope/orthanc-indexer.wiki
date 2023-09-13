@@ -28,7 +28,7 @@ For the former, Orthanc requests file bytes by UUID, so the plugin stores in its
 
 The plugin also works well if the storage folder is one of the indexed folders as well, which is what we would like for keeping dicoms in a single folder (or its subfolders)
 
-Note that the indexer's behavior, when requested through the GUI/Rest API/DICOM server, for deleting a *linked* file, is to unlink it and not to delete it, and this can be changed by adding lines to check (using boot::filesystem) if the "externalPath" still exists, and if so, to delete the file in the LookupExternalDicom branch of StorageRemove.
+Note that the indexer's behavior, when requested through the GUI/Rest API/DICOM server, for deleting a *linked* file, is to unlink it and not to delete it, and this can be changed by adding lines, in the LookupExternalDicom branch of StorageRemove, to check (using boot::filesystem) if the "externalPath" still exists, and if so, to delete the file and notify caMicroscope.
 
 How the indexer plugin internally works
 ---
