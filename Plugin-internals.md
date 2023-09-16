@@ -71,4 +71,6 @@ The reason a patch is needed is that the StorageCreate function for new dicom fi
 
 Firstly, for reader compatibility DICOM file names need to end in ".dcm" or ".dic" or ".dicom" and cannot be extensionless.
 
-Secondly, first 10 characters of MD5 of Series Instance UID is the subdir name for caMicroscope, which allows us to keep related DICOM files in the same folder
+Secondly, first 10 characters of MD5 of Series Instance UID is the subdir name for caMicroscope, which allows us to keep related DICOM files in the same folder.
+
+The caMicroscope patch works by, on receiving new DICOM (not through scanning - they work well already): Infers the subdirectory name from the file, saves the file in that directory, then saves to the plugin's database for files found through indexing, hence for that file all the branches that run next are the branches found through indexing. This means that our plugin now has control of paths for new files as well and these are kept consistent with SlideLoader.
